@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Contacts</title>
+
+<style>
+body{font-family:Arial;background:#f4f4f4;text-align:center;padding:30px}
+.box{background:white;width:400px;margin:auto;padding:20px;border-radius:10px;box-shadow:0 0 10px gray}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:10px}
+th{background:#222;color:white}
+button{margin-top:20px;padding:10px 15px;background:#222;color:white;border:none;border-radius:6px;cursor:pointer}
+button:hover{background:#444}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>Contacts Database</h1>
+
+<table>
+<tr><th>Slot #</th><th>Name</th></tr>
+<tr><td>0</td><td>Arnold</td></tr>
+<tr><td>1</td><td>Sly</td></tr>
+<tr><td>2</td><td>Dwayne</td></tr>
+<tr><td>3</td><td>Vin</td></tr>
+<tr><td>4</td><td>JCVD</td></tr>
+<tr><td>5</td><td>Steven</td></tr>
+</table>
+
+<button onclick="searchContacts()">Search Contacts</button>
+
+<p id="message"></p>
+</div>
+
+<script>
+var contacts=["Arnold","Sly","Dwayne","Vin","JCVD","Steven"];
+
+function searchContacts(){
+var again="yes";
+
+while(again=="yes"){
+var slot=prompt("Enter a slot number:");
+
+if(slot>=0 && slot<contacts.length){
+document.getElementById("message").innerHTML="You selected "+contacts[slot]+".";
+}
+else{
+document.getElementById("message").innerHTML="Name not found.";
+alert("Name not found. Try again.");
+}
+
+again=prompt("Would you like to search again? yes or no");
+}
+}
+</script>
+
+</body>
+</html>
